@@ -7,15 +7,8 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\AppointmentController;
-use App\Http\Controllers\StripeController;
-
-
-
-Route::post('/create-payment-intent', [StripeController::class, 'createPaymentIntent']);
-// Route::post('/payment-success', [StripeController::class, 'handlePaymentSuccess'])->middleware('auth:sanctum');
-// Route::post('/payment-success', [StripeController::class, 'handlePaymentSuccess']);
-Route::post('/payment-success', [PaymentController::class, 'handlePaymentSuccess'])->middleware('auth:sanctum');
-
+use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\WebhookController;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -27,9 +20,7 @@ Route::post('/login', [AuthController::class, 'login']);
 
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:sanctum');
 
-// Route::middleware('auth:sanctum')->group(function () {
-//     Route::apiResource('users', UserController::class);
-// });
+
 Route::middleware(['auth:sanctum', 'role:admin'])->group(function () {
     Route::apiResource('users', UserController::class);
 });
@@ -51,6 +42,13 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('/appointments/{id}/reject', [AppointmentController::class, 'reject']);
 });
 Route::get('/appointments/owner', [AppointmentController::class, 'fetchAppointmentsForPostOwner'])->middleware('auth');
+
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/stripe/create-payment-intent', [PaymentController::class, 'createPaymentIntent']);
+    Route::post('/stripe/process-payment', [PaymentController::class, 'processPayment']);
+});
+
 
 // Route::middleware('auth:sanctum')->get('/appointments/{id}', [AppointmentController::class, 'show']);
 

@@ -123,7 +123,6 @@ import ShowView from "@/views/Posts/ShowView.vue";
 import UpdateView from "@/views/Posts/UpdateView.vue";
 import CreateUserView from "@/views/Posts/CreateUserView.vue";
 import UserManagement from "@/views/Posts/UserManagement.vue";
-import PromotionPayment from '@/components/PromotionPayment.vue';
 import BookAppointment from '@/components/BookAppointment.vue';
 import notificationsView from "@/components/NotificationView.vue";
 import accorej from '@/components/accorej.vue';
@@ -180,18 +179,21 @@ const router = createRouter({
       component: UserManagement,
       meta: { auth: true, requiresRole: ["admin", "editor"] },
     },
-    {
-      path: '/promotion',
-      name: 'PromotionPayment',
-      component: PromotionPayment,
-      meta: { auth: true },
-    },
+
     {
       path: '/book-appointment/:id',
       name: 'BookAppointment',
       component: BookAppointment,
       meta: { auth: true },
     },
+
+    {
+      path: '/upgrade-role',
+      name: 'UpgradeRole',
+      component: () => import('@/components/UpgradeRolePayment.vue'),
+      meta: { auth: true }, 
+    },
+
     {
       path: '/accorej',
       name: 'accorej',

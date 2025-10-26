@@ -35,9 +35,11 @@ return [
         ],
     ],
     
-    'stripe' => [
-        'secret' => env('STRIPE_SECRET'),
-    ],
+'stripe' => [
+    'key' => env('STRIPE_KEY'),
+    'secret' => env('STRIPE_SECRET'),
+    'webhook' => env('STRIPE_WEBHOOK_SECRET'),
+],
 
 ];
 \Spatie\Permission\Models\Role::all();

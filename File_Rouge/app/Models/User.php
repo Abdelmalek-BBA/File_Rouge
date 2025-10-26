@@ -9,12 +9,14 @@ use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
 use Laravel\Sanctum\HasApiTokens;
 use App\Models\Role;
+use Laravel\Cashier\Billable;
 // use Spatie\Permission\Models\Role;
 
 
 class User extends Authenticatable
 {
     use HasFactory, Notifiable, HasApiTokens ,HasRoles;
+    use Billable;
 
 
 
